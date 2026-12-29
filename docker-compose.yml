@@ -1,0 +1,7 @@
+# Skeleton: the API, vector store and frontend services are added with their code.
+services:
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
