@@ -12,7 +12,7 @@ x-app: &app
 
 services:
   qdrant:
-    image: qdrant/qdrant:v1.15.5
+    image: qdrant/qdrant:v1.21.0
     volumes:
       - qdrant:/qdrant/storage
 
