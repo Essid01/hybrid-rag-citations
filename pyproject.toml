@@ -9,12 +9,27 @@ description = "Hybrid (dense + BM25) RAG over technical documentation, with veri
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "anthropic>=0.75",
+    "beautifulsoup4>=4.12",
+    "fastapi>=0.115",
+    "instructor>=1.18",
+    "langchain-text-splitters>=0.3",
+    "numpy>=1.26",
     "pydantic>=2.9",
     "pydantic-settings>=2.6",
+    "pypdf>=5",
+    "python-multipart>=0.0.12",
+    "pyyaml>=6",
+    "qdrant-client>=1.12",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=3.3",
+    "uvicorn>=0.32",
 ]
 
 [project.optional-dependencies]
+ui = ["httpx>=0.27", "streamlit>=1.40"]
 dev = [
+    "httpx>=0.27",
     "pytest>=8",
     "ruff>=0.8",
 ]
@@ -25,6 +40,7 @@ packages = ["src/hybrid_rag"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
