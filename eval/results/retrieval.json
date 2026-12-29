@@ -1,0 +1,5168 @@
+{
+  "metadata": {
+    "date": "2026-12-29T15:09:02+00:00",
+    "questions": 58,
+    "questions_sha256": "9ff6ad9ffab4",
+    "corpus_commit": "3c09ba28f630",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "weights_dense_bm25": "0.7/0.3",
+    "llm_model": null,
+    "judge_model": null
+  },
+  "retrieval": [
+    {
+      "strategy": "fixed",
+      "mode": "dense",
+      "rerank": false,
+      "questions": 46,
+      "metrics": {
+        "recall@1": 0.4311594202898551,
+        "recall@3": 0.5144927536231884,
+        "recall@5": 0.572463768115942,
+        "recall@10": 0.6992753623188406,
+        "mrr": 0.5849292615596964
+      },
+      "per_question": [
+        {
+          "id": "simple-01",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-02",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-03",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-04",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-01",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-02",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-03",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-01",
+          "category": "ambiguous",
+          "recall@1": 0.3333333333333333,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@10": 0.6666666666666666,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-05",
+          "category": "simple",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-06",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-07",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-08",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-09",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-10",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-11",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-12",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-13",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-14",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-15",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-16",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-17",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.1
+        },
+        {
+          "id": "simple-18",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-19",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-20",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-21",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-22",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-23",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-24",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-04",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-05",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-06",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "multi-hop-07",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.1111111111111111
+        },
+        {
+          "id": "multi-hop-08",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.1111111111111111
+        },
+        {
+          "id": "multi-hop-09",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.14285714285714285
+        },
+        {
+          "id": "multi-hop-10",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.2
+        },
+        {
+          "id": "multi-hop-11",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-12",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-13",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-14",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "ambiguous-02",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "ambiguous-03",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "ambiguous-04",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.125
+        },
+        {
+          "id": "ambiguous-05",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-06",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.5
+        },
+        {
+          "id": "ambiguous-07",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.2
+        },
+        {
+          "id": "ambiguous-08",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.16666666666666666
+        }
+      ]
+    },
+    {
+      "strategy": "fixed",
+      "mode": "bm25",
+      "rerank": false,
+      "questions": 46,
+      "metrics": {
+        "recall@1": 0.2572463768115942,
+        "recall@3": 0.4492753623188406,
+        "recall@5": 0.5036231884057971,
+        "recall@10": 0.6521739130434783,
+        "mrr": 0.4433833678398896
+      },
+      "per_question": [
+        {
+          "id": "simple-01",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-02",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-03",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "simple-04",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-01",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-02",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "multi-hop-03",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-01",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.6666666666666666,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-05",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-06",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-07",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-08",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-09",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-10",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-11",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-12",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-13",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-14",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-15",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-16",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-17",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.16666666666666666
+        },
+        {
+          "id": "simple-18",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-19",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-20",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.1111111111111111
+        },
+        {
+          "id": "simple-21",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-22",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-23",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.125
+        },
+        {
+          "id": "simple-24",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-04",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "multi-hop-05",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.16666666666666666
+        },
+        {
+          "id": "multi-hop-06",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-07",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.16666666666666666
+        },
+        {
+          "id": "multi-hop-08",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-09",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-10",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-11",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.14285714285714285
+        },
+        {
+          "id": "multi-hop-12",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-13",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-14",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-02",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-03",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.1
+        },
+        {
+          "id": "ambiguous-04",
+          "category": "ambiguous",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-05",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-06",
+          "category": "ambiguous",
+          "recall@1": 0.3333333333333333,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-07",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-08",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "fixed",
+      "mode": "hybrid",
+      "rerank": false,
+      "questions": 46,
+      "metrics": {
+        "recall@1": 0.427536231884058,
+        "recall@3": 0.5434782608695652,
+        "recall@5": 0.605072463768116,
+        "recall@10": 0.6992753623188406,
+        "mrr": 0.612008281573499
+      },
+      "per_question": [
+        {
+          "id": "simple-01",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-02",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-03",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-04",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-01",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-02",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-03",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-01",
+          "category": "ambiguous",
+          "recall@1": 0.3333333333333333,
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@10": 0.6666666666666666,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-05",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-06",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-07",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-08",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-09",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-10",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-11",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-12",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-13",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-14",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-15",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-16",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-17",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.125
+        },
+        {
+          "id": "simple-18",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-19",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-20",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-21",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-22",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-23",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-24",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-04",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-05",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-06",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-07",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.14285714285714285
+        },
+        {
+          "id": "multi-hop-08",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.16666666666666666
+        },
+        {
+          "id": "multi-hop-09",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.14285714285714285
+        },
+        {
+          "id": "multi-hop-10",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-11",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-12",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-13",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-14",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "ambiguous-02",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "ambiguous-03",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "ambiguous-04",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.125
+        },
+        {
+          "id": "ambiguous-05",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-06",
+          "category": "ambiguous",
+          "recall@1": 0.3333333333333333,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-07",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.2
+        },
+        {
+          "id": "ambiguous-08",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.16666666666666666
+        }
+      ]
+    },
+    {
+      "strategy": "fixed",
+      "mode": "hybrid",
+      "rerank": true,
+      "questions": 46,
+      "metrics": {
+        "recall@1": 0.34782608695652173,
+        "recall@3": 0.4891304347826087,
+        "recall@5": 0.5471014492753623,
+        "recall@10": 0.7753623188405797,
+        "mrr": 0.5785886818495514
+      },
+      "per_question": [
+        {
+          "id": "simple-01",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-02",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-03",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-04",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-01",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-02",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-03",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-01",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@10": 0.6666666666666666,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-05",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.2
+        },
+        {
+          "id": "simple-06",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-07",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-08",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-09",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-10",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-11",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-12",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-13",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-14",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-15",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-16",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-17",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.1
+        },
+        {
+          "id": "simple-18",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.16666666666666666
+        },
+        {
+          "id": "simple-19",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-20",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.14285714285714285
+        },
+        {
+          "id": "simple-21",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.1111111111111111
+        },
+        {
+          "id": "simple-22",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-23",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.125
+        },
+        {
+          "id": "simple-24",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.1111111111111111
+        },
+        {
+          "id": "multi-hop-04",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-05",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-06",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-07",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-08",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-09",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-10",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-11",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.125
+        },
+        {
+          "id": "multi-hop-12",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-13",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-14",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-02",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "ambiguous-03",
+          "category": "ambiguous",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-04",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "ambiguous-05",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-06",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.25
+        },
+        {
+          "id": "ambiguous-07",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.2
+        },
+        {
+          "id": "ambiguous-08",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.5
+        }
+      ]
+    },
+    {
+      "strategy": "recursive",
+      "mode": "dense",
+      "rerank": false,
+      "questions": 46,
+      "metrics": {
+        "recall@1": 0.38768115942028986,
+        "recall@3": 0.4528985507246377,
+        "recall@5": 0.5507246376811594,
+        "recall@10": 0.6521739130434783,
+        "mrr": 0.5313060731538992
+      },
+      "per_question": [
+        {
+          "id": "simple-01",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-02",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-03",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-04",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-01",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-02",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-03",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-01",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-05",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-06",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-07",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-08",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-09",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-10",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-11",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-12",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-13",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-14",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-15",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.2
+        },
+        {
+          "id": "simple-16",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-17",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.1
+        },
+        {
+          "id": "simple-18",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-19",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-20",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-21",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-22",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-23",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.2
+        },
+        {
+          "id": "simple-24",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-04",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-05",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-06",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-07",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-08",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-09",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-10",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.1111111111111111
+        },
+        {
+          "id": "multi-hop-11",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-12",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-13",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.14285714285714285
+        },
+        {
+          "id": "multi-hop-14",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-02",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.2
+        },
+        {
+          "id": "ambiguous-03",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.125
+        },
+        {
+          "id": "ambiguous-04",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.1111111111111111
+        },
+        {
+          "id": "ambiguous-05",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-06",
+          "category": "ambiguous",
+          "recall@1": 0.3333333333333333,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-07",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.6666666666666666,
+          "mrr": 0.16666666666666666
+        },
+        {
+          "id": "ambiguous-08",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "recursive",
+      "mode": "bm25",
+      "rerank": false,
+      "questions": 46,
+      "metrics": {
+        "recall@1": 0.26811594202898553,
+        "recall@3": 0.38768115942028986,
+        "recall@5": 0.5036231884057971,
+        "recall@10": 0.5579710144927537,
+        "mrr": 0.4143633540372671
+      },
+      "per_question": [
+        {
+          "id": "simple-01",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-02",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-03",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.2
+        },
+        {
+          "id": "simple-04",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-01",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-02",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-03",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-01",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.25
+        },
+        {
+          "id": "simple-05",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-06",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-07",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-08",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.2
+        },
+        {
+          "id": "simple-09",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-10",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-11",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-12",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-13",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-14",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-15",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-16",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-17",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-18",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-19",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-20",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-21",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-22",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "simple-23",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-24",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-04",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-05",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-06",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-07",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-08",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "multi-hop-09",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-10",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-11",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-12",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-13",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.14285714285714285
+        },
+        {
+          "id": "multi-hop-14",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.125
+        },
+        {
+          "id": "ambiguous-02",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.14285714285714285
+        },
+        {
+          "id": "ambiguous-03",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-04",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "ambiguous-05",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-06",
+          "category": "ambiguous",
+          "recall@1": 0.3333333333333333,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-07",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-08",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "recursive",
+      "mode": "hybrid",
+      "rerank": false,
+      "questions": 46,
+      "metrics": {
+        "recall@1": 0.37681159420289856,
+        "recall@3": 0.463768115942029,
+        "recall@5": 0.5507246376811594,
+        "recall@10": 0.6521739130434783,
+        "mrr": 0.5378019323671498
+      },
+      "per_question": [
+        {
+          "id": "simple-01",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-02",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-03",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-04",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-01",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-02",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-03",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-01",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-05",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.2
+        },
+        {
+          "id": "simple-06",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-07",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-08",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-09",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-10",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-11",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-12",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-13",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-14",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-15",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-16",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-17",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.125
+        },
+        {
+          "id": "simple-18",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-19",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-20",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-21",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-22",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-23",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.2
+        },
+        {
+          "id": "simple-24",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-04",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-05",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-06",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-07",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-08",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-09",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-10",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.1111111111111111
+        },
+        {
+          "id": "multi-hop-11",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-12",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-13",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-14",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-02",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.2
+        },
+        {
+          "id": "ambiguous-03",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.125
+        },
+        {
+          "id": "ambiguous-04",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.1111111111111111
+        },
+        {
+          "id": "ambiguous-05",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-06",
+          "category": "ambiguous",
+          "recall@1": 0.3333333333333333,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-07",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.6666666666666666,
+          "mrr": 0.16666666666666666
+        },
+        {
+          "id": "ambiguous-08",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "recursive",
+      "mode": "hybrid",
+      "rerank": true,
+      "questions": 46,
+      "metrics": {
+        "recall@1": 0.30434782608695654,
+        "recall@3": 0.4420289855072464,
+        "recall@5": 0.5362318840579711,
+        "recall@10": 0.6521739130434783,
+        "mrr": 0.4990338164251208
+      },
+      "per_question": [
+        {
+          "id": "simple-01",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-02",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-03",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "simple-04",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-01",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-02",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-03",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-01",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.25
+        },
+        {
+          "id": "simple-05",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.1
+        },
+        {
+          "id": "simple-06",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-07",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-08",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-09",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-10",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-11",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-12",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-13",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-14",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-15",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.16666666666666666
+        },
+        {
+          "id": "simple-16",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-17",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.16666666666666666
+        },
+        {
+          "id": "simple-18",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.2
+        },
+        {
+          "id": "simple-19",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-20",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-21",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.1111111111111111
+        },
+        {
+          "id": "simple-22",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-23",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-24",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-04",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-05",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-06",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-07",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-08",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-09",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-10",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.2
+        },
+        {
+          "id": "multi-hop-11",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-12",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-13",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.2
+        },
+        {
+          "id": "multi-hop-14",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-02",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.2
+        },
+        {
+          "id": "ambiguous-03",
+          "category": "ambiguous",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-04",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "ambiguous-05",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-06",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "ambiguous-07",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.1111111111111111
+        },
+        {
+          "id": "ambiguous-08",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "semantic",
+      "mode": "dense",
+      "rerank": false,
+      "questions": 46,
+      "metrics": {
+        "recall@1": 0.358695652173913,
+        "recall@3": 0.4963768115942029,
+        "recall@5": 0.5905797101449275,
+        "recall@10": 0.7028985507246377,
+        "mrr": 0.5406659765355417
+      },
+      "per_question": [
+        {
+          "id": "simple-01",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-02",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-03",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-04",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-01",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-02",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "multi-hop-03",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-01",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-05",
+          "category": "simple",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-06",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-07",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-08",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-09",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-10",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-11",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-12",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-13",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "simple-14",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-15",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-16",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-17",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "simple-18",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.16666666666666666
+        },
+        {
+          "id": "simple-19",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-20",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-21",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-22",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-23",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-24",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-04",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-05",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-06",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-07",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.16666666666666666
+        },
+        {
+          "id": "multi-hop-08",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "multi-hop-09",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-10",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-11",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.1111111111111111
+        },
+        {
+          "id": "multi-hop-12",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-13",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "multi-hop-14",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-02",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.2
+        },
+        {
+          "id": "ambiguous-03",
+          "category": "ambiguous",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-04",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.25
+        },
+        {
+          "id": "ambiguous-05",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-06",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "ambiguous-07",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.6666666666666666,
+          "mrr": 0.25
+        },
+        {
+          "id": "ambiguous-08",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.14285714285714285
+        }
+      ]
+    },
+    {
+      "strategy": "semantic",
+      "mode": "bm25",
+      "rerank": false,
+      "questions": 46,
+      "metrics": {
+        "recall@1": 0.2463768115942029,
+        "recall@3": 0.47101449275362317,
+        "recall@5": 0.5652173913043478,
+        "recall@10": 0.6195652173913043,
+        "mrr": 0.4621376811594203
+      },
+      "per_question": [
+        {
+          "id": "simple-01",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-02",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-03",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-04",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-01",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "multi-hop-02",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-03",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.2
+        },
+        {
+          "id": "ambiguous-01",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-05",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-06",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-07",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-08",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-09",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-10",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-11",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-12",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-13",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-14",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-15",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-16",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-17",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "simple-18",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-19",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-20",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-21",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-22",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "simple-23",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.16666666666666666
+        },
+        {
+          "id": "simple-24",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "multi-hop-04",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-05",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-06",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-07",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-08",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-09",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-10",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-11",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.1
+        },
+        {
+          "id": "multi-hop-12",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-13",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-14",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-02",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr": 0.125
+        },
+        {
+          "id": "ambiguous-03",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-04",
+          "category": "ambiguous",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-05",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-06",
+          "category": "ambiguous",
+          "recall@1": 0.3333333333333333,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@10": 0.6666666666666666,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-07",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-08",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "semantic",
+      "mode": "hybrid",
+      "rerank": false,
+      "questions": 46,
+      "metrics": {
+        "recall@1": 0.358695652173913,
+        "recall@3": 0.5181159420289855,
+        "recall@5": 0.6231884057971014,
+        "recall@10": 0.7028985507246377,
+        "mrr": 0.5483954451345756
+      },
+      "per_question": [
+        {
+          "id": "simple-01",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-02",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-03",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-04",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-01",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.2
+        },
+        {
+          "id": "multi-hop-02",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "multi-hop-03",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-01",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-05",
+          "category": "simple",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-06",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-07",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-08",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-09",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-10",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-11",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-12",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-13",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "simple-14",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-15",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-16",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-17",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "simple-18",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-19",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-20",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-21",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-22",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-23",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-24",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-04",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-05",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-06",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-07",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.2
+        },
+        {
+          "id": "multi-hop-08",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "multi-hop-09",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-10",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-11",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.2
+        },
+        {
+          "id": "multi-hop-12",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-13",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-14",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "ambiguous-02",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.2
+        },
+        {
+          "id": "ambiguous-03",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "ambiguous-04",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "ambiguous-05",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-06",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.5
+        },
+        {
+          "id": "ambiguous-07",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.6666666666666666,
+          "mrr": 0.2
+        },
+        {
+          "id": "ambiguous-08",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.14285714285714285
+        }
+      ]
+    },
+    {
+      "strategy": "semantic",
+      "mode": "hybrid",
+      "rerank": true,
+      "questions": 46,
+      "metrics": {
+        "recall@1": 0.37681159420289856,
+        "recall@3": 0.4963768115942029,
+        "recall@5": 0.6195652173913043,
+        "recall@10": 0.7753623188405797,
+        "mrr": 0.5938923395445135
+      },
+      "per_question": [
+        {
+          "id": "simple-01",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-02",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "simple-03",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-04",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-01",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-02",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-03",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-01",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.2
+        },
+        {
+          "id": "simple-05",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "simple-06",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-07",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-08",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-09",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-10",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-11",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-12",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-13",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.125
+        },
+        {
+          "id": "simple-14",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-15",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-16",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-17",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "simple-18",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.14285714285714285
+        },
+        {
+          "id": "simple-19",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-20",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.14285714285714285
+        },
+        {
+          "id": "simple-21",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.125
+        },
+        {
+          "id": "simple-22",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "simple-23",
+          "category": "simple",
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "simple-24",
+          "category": "simple",
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-04",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-05",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "multi-hop-06",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-07",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-08",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "id": "multi-hop-09",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "multi-hop-10",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-11",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-12",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "multi-hop-13",
+          "category": "multi_hop",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.25
+        },
+        {
+          "id": "multi-hop-14",
+          "category": "multi_hop",
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "ambiguous-02",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.25
+        },
+        {
+          "id": "ambiguous-03",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "id": "ambiguous-04",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "ambiguous-05",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "ambiguous-06",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.25
+        },
+        {
+          "id": "ambiguous-07",
+          "category": "ambiguous",
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.6666666666666666,
+          "mrr": 0.16666666666666666
+        },
+        {
+          "id": "ambiguous-08",
+          "category": "ambiguous",
+          "recall@1": 0.3333333333333333,
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr": 1.0
+        }
+      ]
+    }
+  ],
+  "calibration": {
+    "current_threshold": 0.05,
+    "suggested_threshold": 0.3473383485137286,
+    "balanced_accuracy": 0.7753623188405797
+  }
+}
