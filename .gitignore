@@ -29,3 +29,6 @@ data/index/*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Files added through the API
+data/uploads/
