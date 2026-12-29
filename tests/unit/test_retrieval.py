@@ -4,8 +4,10 @@ import pytest
 
 from hybrid_rag.indexing.embedder import HashEmbedder
 from hybrid_rag.retrieval.fusion import reciprocal_rank_fusion
+from hybrid_rag.retrieval.llm_reranker import LLMReranker
 from hybrid_rag.retrieval.reranker import OverlapReranker
 from hybrid_rag.retrieval.retriever import Retriever
+from tests.fakes import FakeLLM
 from tests.unit.test_indexing import CHUNKS, build
 
 
@@ -60,3 +62,10 @@ def test_an_unrelated_query_has_low_confidence(tmp_path: Path) -> None:
 
     assert subject.retrieve("kubernetes helm ingress").confidence == 0
     assert subject.retrieve("background tasks response").confidence > 0.5
+
+
+def test_the_llm_reranker_scales_and_bounds_grades() -> None:
+    grades = iter([7, 42])
+    llm = FakeLLM(lambda model, system, prompt: {"score": next(grades)})
+
+    assert LLMReranker(llm, "judge").score("q", ["one", "two"]) == [0.7, 1.0]
