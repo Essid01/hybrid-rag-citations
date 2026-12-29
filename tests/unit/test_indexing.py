@@ -98,3 +98,13 @@ def test_embeddings_are_cached(tmp_path: Path) -> None:
 
     assert Counting.calls == [2, 1]
     np.testing.assert_allclose(first, second[:2])
+
+
+def test_a_similar_but_different_chunk_is_not_credited_to_the_kept_one() -> None:
+    chunks = [CHUNKS[0], chunk("other.md", CHUNKS[0].text.upper())]
+    vectors = HashEmbedder().embed_documents([c.text for c in chunks])
+
+    kept, _ = deduplicate(chunks, vectors, threshold=0.95)
+
+    # Dropped as a near-duplicate, but its content is not what the kept chunk says.
+    assert [s.doc_id for s in kept[0].spans] == ["a.md"]

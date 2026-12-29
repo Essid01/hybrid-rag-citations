@@ -14,8 +14,9 @@ def deduplicate(
 ) -> tuple[list[Chunk], np.ndarray]:
     """Keep the first of each group of chunks whose cosine similarity exceeds `threshold`.
 
-    A dropped chunk is logged, and its location is recorded on the chunk that is kept so that
-    evaluation still counts it as retrievable.
+    Every dropped chunk is logged. Its location is recorded on the kept chunk only when both
+    hold the same words: passages that are merely very similar can differ on the very point a
+    question asks about, so evaluation must not count them as retrievable.
     """
     kept: list[Chunk] = []
     matrix = np.empty_like(vectors)
@@ -31,9 +32,10 @@ def deduplicate(
                     similarities[best],
                     original.chunk_id,
                 )
-                kept[best] = original.model_copy(
-                    update={"duplicates": original.duplicates + chunk.spans}
-                )
+                if chunk.text.split() == original.text.split():
+                    kept[best] = original.model_copy(
+                        update={"duplicates": original.duplicates + chunk.spans}
+                    )
                 continue
         matrix[len(kept)] = vector
         kept.append(chunk)
