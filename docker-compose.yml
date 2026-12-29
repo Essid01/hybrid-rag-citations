@@ -1,7 +1,44 @@
-# Skeleton: the API, vector store and frontend services are added with their code.
+x-app: &app
+  build: .
+  image: hybrid-rag:local
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    QDRANT_URL: http://qdrant:6333
+  volumes:
+    - data:/app/data
+    - cache:/app/.cache
+
 services:
-  app:
-    build: .
-    env_file:
-      - path: .env
-        required: false
+  qdrant:
+    image: qdrant/qdrant:v1.15.5
+    volumes:
+      - qdrant:/qdrant/storage
+
+  # Downloads the corpus and builds the index once, then exits.
+  seed:
+    <<: *app
+    command: sh -c "python -m hybrid_rag download && python -m hybrid_rag ingest --if-missing"
+    depends_on: [qdrant]
+    restart: on-failure:5
+
+  api:
+    <<: *app
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+
+  ui:
+    <<: *app
+    command: streamlit run ui/app.py --server.address=0.0.0.0 --server.headless=true
+    environment:
+      API_URL: http://api:8000
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on: [api]
+
+volumes:
+  data:
+  cache:
+  qdrant:
