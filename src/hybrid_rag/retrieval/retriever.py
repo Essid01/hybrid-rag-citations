@@ -79,7 +79,7 @@ class Retriever:
         ordered = [chunk_id for chunk_id, _ in fused]
         rerank_scores: dict[str, float] = {}
         if rerank and self._reranker:
-            texts = [self.index.chunks[c].text for c in ordered]
+            texts = [self.index.chunks[c].search_text for c in ordered]
             rerank_scores = dict(zip(ordered, self._reranker.score(query, texts), strict=True))
             ordered.sort(key=lambda c: -rerank_scores[c])
 

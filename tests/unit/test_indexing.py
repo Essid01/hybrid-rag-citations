@@ -108,3 +108,34 @@ def test_a_similar_but_different_chunk_is_not_credited_to_the_kept_one() -> None
 
     # Dropped as a near-duplicate, but its content is not what the kept chunk says.
     assert [s.doc_id for s in kept[0].spans] == ["a.md"]
+
+
+def headed_chunk() -> Chunk:
+    return Chunk(
+        doc_id="cors.md", index=0, strategy="fixed", title="CORS",
+        heading_path=("CORS", "Allowed origins"), page=None,
+        start=0, end=12, text="List them here.",
+    )  # fmt: skip
+
+
+def test_search_text_starts_with_the_title_and_headings_once() -> None:
+    assert headed_chunk().search_text == "CORS > Allowed origins\n\nList them here."
+    assert chunk("a.md", "Body.").search_text == "a.md\n\nBody."
+
+
+def test_both_indexes_find_a_chunk_by_its_heading(tmp_path: Path) -> None:
+    index = build(tmp_path, [*CHUNKS, headed_chunk()])
+    embedder = HashEmbedder()
+
+    assert index.bm25.search("origins", k=1)[0][0] == "cors.md#0"
+    assert (
+        index.vector_store.search(embedder.embed_query("allowed origins"), 1)[0][0] == "cors.md#0"
+    )
+
+
+def test_headings_do_not_hide_a_duplicate_body(tmp_path: Path) -> None:
+    copy = headed_chunk().model_copy(update={"doc_id": "other.md", "title": "Elsewhere"})
+
+    index = build(tmp_path, [headed_chunk(), copy])
+
+    assert list(index.chunks) == ["cors.md#0"]

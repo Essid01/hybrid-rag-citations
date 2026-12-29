@@ -2,7 +2,10 @@ from pathlib import Path
 
 import pytest
 
+from hybrid_rag.chunking.models import Chunk
 from hybrid_rag.indexing.embedder import HashEmbedder
+from hybrid_rag.indexing.index import ChunkIndex
+from hybrid_rag.indexing.vector_store import QdrantVectorStore
 from hybrid_rag.retrieval.fusion import reciprocal_rank_fusion
 from hybrid_rag.retrieval.llm_reranker import LLMReranker
 from hybrid_rag.retrieval.reranker import OverlapReranker
@@ -69,3 +72,24 @@ def test_the_llm_reranker_scales_and_bounds_grades() -> None:
     llm = FakeLLM(lambda model, system, prompt: {"score": next(grades)})
 
     assert LLMReranker(llm, "judge").score("q", ["one", "two"]) == [0.7, 1.0]
+
+
+def test_the_reranker_reads_the_headings_of_a_chunk(tmp_path) -> None:
+    seen: list[str] = []
+
+    class Recorder:
+        name = "recorder"
+
+        def score(self, query: str, texts: list[str]) -> list[float]:
+            seen.extend(texts)
+            return [0.0] * len(texts)
+
+    chunk = Chunk(
+        doc_id="cors.md", index=0, strategy="fixed", title="CORS", heading_path=("Origins",),
+        page=None, start=0, end=4, text="List",
+    )  # fmt: skip
+    index = ChunkIndex.build([chunk], HashEmbedder(), QdrantVectorStore.in_memory("h"), tmp_path)
+
+    Retriever(index, HashEmbedder(), Recorder()).retrieve("origins")
+
+    assert seen == ["CORS > Origins\n\nList"]

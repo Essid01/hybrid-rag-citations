@@ -21,7 +21,7 @@ class ChunkIndex:
     def __init__(self, chunks: list[Chunk], vector_store: VectorStore) -> None:
         self.chunks = {chunk.chunk_id: chunk for chunk in chunks}
         self.vector_store = vector_store
-        self.bm25 = BM25Index([(c.chunk_id, c.text) for c in chunks])
+        self.bm25 = BM25Index([(c.chunk_id, c.search_text) for c in chunks])
 
     @classmethod
     def build(
@@ -33,8 +33,10 @@ class ChunkIndex:
         dedup_threshold: float = 0.95,
     ) -> "ChunkIndex":
         """Embed, deduplicate and index `chunks`, replacing the previous content."""
-        vectors = embedder.embed_documents([c.text for c in chunks])
-        kept, kept_vectors = deduplicate(chunks, vectors, dedup_threshold)
+        # Duplicates are judged on the body alone: the same passage under two headings is one.
+        body_vectors = embedder.embed_documents([c.text for c in chunks])
+        kept, _ = deduplicate(chunks, body_vectors, dedup_threshold)
+        kept_vectors = embedder.embed_documents([c.search_text for c in kept])
         vector_store.reset(embedder.dimension)
         vector_store.add(
             [c.chunk_id for c in kept],
