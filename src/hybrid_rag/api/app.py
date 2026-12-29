@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 
 from hybrid_rag.chunking.strategies import Strategy
 from hybrid_rag.generation.pipeline import AnswerResult
-from hybrid_rag.ingestion.loaders import load_file
+from hybrid_rag.ingestion.loaders import SUPPORTED_SUFFIXES, load_file
 from hybrid_rag.ingestion.markdown import LoadError
 from hybrid_rag.llm.client import LLMError
 from hybrid_rag.retrieval.retriever import Mode, Trace
@@ -53,8 +53,10 @@ def _save_uploads(service: RagService, files: list[UploadFile]) -> None:
             # Keep the base name only, whatever path the client sent.
             name = Path((file.filename or "").replace("\\", "/")).name
             content = file.file.read(MAX_UPLOAD_BYTES + 1)
-            if not name or len(content) > MAX_UPLOAD_BYTES:
-                raise LoadError(f"Missing name or file over {MAX_UPLOAD_BYTES} bytes: {name}")
+            if Path(name).suffix.lower() not in SUPPORTED_SUFFIXES:
+                raise LoadError(f"Unsupported format or missing name: {name!r}")
+            if len(content) > MAX_UPLOAD_BYTES:
+                raise LoadError(f"File over {MAX_UPLOAD_BYTES} bytes: {name}")
             path = Path(staging) / name
             path.write_bytes(content)
             load_file(path, root=Path(staging))

@@ -90,3 +90,8 @@ def test_openapi_lists_the_endpoints(client: TestClient) -> None:
     paths = client.get("/openapi.json").json()["paths"]
 
     assert {"/v1/ask", "/v1/search", "/v1/documents", "/v1/ingest", "/health"} <= set(paths)
+
+
+@pytest.mark.parametrize("name", ["..", "folder/.."])
+def test_an_upload_name_that_is_not_a_file_is_rejected(client: TestClient, name: str) -> None:
+    assert upload(client, name).status_code == 422

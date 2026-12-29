@@ -72,25 +72,20 @@ def main() -> None:
         rerank = st.toggle("Rerank", value=True)
 
     question = st.text_input("Question about the FastAPI documentation")
-    if not st.button("Ask", type="primary") and "shown" not in st.session_state:
-        return
-    if not question:
+    # Only the button calls the API: typing, toggling or following a link never does.
+    if st.button("Ask", type="primary") and question:
+        modes = ["hybrid", "dense"] if compare else ["hybrid"]
+        path = "/v1/ask" if generate else "/v1/search"
+        payloads = [{"question": question, "mode": m, "rerank": rerank} for m in modes]
+        st.session_state.shown = (modes, generate, [call(path, p) for p in payloads])
+    if "shown" not in st.session_state:
         return
 
-    modes = ["hybrid", "dense"] if compare else ["hybrid"]
-    path = "/v1/ask" if generate else "/v1/search"
-    # Keep results across reruns: following a citation link must not call the model again.
-    key = (question, tuple(modes), path, rerank)
-    if st.session_state.get("shown") != key:
-        payloads = [{"question": question, "mode": m, "rerank": rerank} for m in modes]
-        st.session_state.results = [call(path, payload) for payload in payloads]
-        st.session_state.shown = key
-    for column, mode, result in zip(
-        st.columns(len(modes)), modes, st.session_state.results, strict=True
-    ):
+    modes, generated, results = st.session_state.shown
+    for column, mode, result in zip(st.columns(len(modes)), modes, results, strict=True):
         with column:
             st.header(mode)
-            if result and generate:
+            if result and generated:
                 show_answer(result, mode)
             elif result:
                 show_chunks(result, mode)

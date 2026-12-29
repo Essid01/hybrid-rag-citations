@@ -1,6 +1,7 @@
 """Application settings, read from environment variables and `.env`."""
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -25,7 +26,7 @@ class Settings(BaseSettings):
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     # "cross-encoder" (local) or "llm" (the judge model scores passages).
-    reranker_type: str = "cross-encoder"
+    reranker_type: Literal["cross-encoder", "llm"] = "cross-encoder"
 
     data_dir: Path = Path("data")
     cache_dir: Path = Path(".cache")
