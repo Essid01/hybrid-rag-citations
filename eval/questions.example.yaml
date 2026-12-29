@@ -1,4 +1,4 @@
-# Format examples only. They are not part of the evaluation set in eval/questions.yaml.
+# Format examples only. The evaluation set itself is in questions.yaml.
 - id: example-simple
   category: simple
   question: How do I declare a request body in FastAPI?
