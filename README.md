@@ -5,6 +5,15 @@ reranking, answers with inline citations that are verified against their sources
 
 **Status:** project skeleton. No results yet; only measured numbers will appear here.
 
+## Corpus
+
+The English documentation of [FastAPI](https://github.com/fastapi/fastapi), pinned to release
+0.170.1 and distributed under the MIT license. It is downloaded, not committed:
+
+```bash
+python scripts/download_corpus.py
+```
+
 ## Development
 
 Python 3.11+.
