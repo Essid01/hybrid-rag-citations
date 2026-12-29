@@ -1,0 +1,30 @@
+# Format examples only. They are not part of the evaluation set in eval/questions.yaml.
+- id: example-simple
+  category: simple
+  question: How do I declare a request body in FastAPI?
+  reference_answer: Declare a class inheriting from Pydantic's BaseModel and use it as the type of a path operation parameter.
+  relevant:
+    - doc: tutorial/body.md
+      section: Create your data model
+
+- id: example-multi-hop
+  category: multi_hop
+  question: How can a dependency read a query parameter and be tested by overriding it?
+  reference_answer: Declare the query parameter in the dependency function, then replace the dependency in tests with app.dependency_overrides.
+  relevant:
+    - doc: tutorial/dependencies/index.md
+      section: Create a dependency, or "dependable"
+    - doc: advanced/testing-dependencies.md
+      quote: app.dependency_overrides
+
+- id: example-unanswerable
+  category: unanswerable
+  question: How do I configure FastAPI's built-in Kubernetes autoscaler?
+
+- id: example-ambiguous
+  category: ambiguous
+  question: How do I add security?
+  reference_answer: It depends on the need; the tutorial covers OAuth2 with password flow and bearer tokens.
+  relevant:
+    - doc: tutorial/security/index.md
+      section: Security
