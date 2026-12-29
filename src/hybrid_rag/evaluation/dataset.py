@@ -63,7 +63,7 @@ class Question(BaseModel):
 
 def load_dataset(path: Path) -> list[Question]:
     if not path.is_file():
-        raise DatasetError(f"{path} does not exist. See eval/README.md to write it.")
+        raise DatasetError(f"{path} does not exist. See eval/README.md for the format.")
     entries = yaml.safe_load(path.read_text(encoding="utf-8")) or []
     try:
         questions = [Question.model_validate(entry) for entry in entries]

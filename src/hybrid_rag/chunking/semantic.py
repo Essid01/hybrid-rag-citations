@@ -1,4 +1,4 @@
-"""Strategy 3: cut where the meaning of consecutive sentences changes. Implemented without a library splitter.
+"""Strategy 3: cut where the meaning of consecutive sentences changes, without a library splitter.
 
 1. Split the text into units (sentences; a code block is one unit).
 2. Embed each unit together with its neighbours, to smooth out very short sentences.

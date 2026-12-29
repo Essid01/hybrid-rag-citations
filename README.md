@@ -123,7 +123,7 @@ or set `QDRANT_URL` to a server.
 - Citation checks judge each claim against one source, so a claim that needs two sources
   together can be flagged although it is correct.
 - Claims are split by punctuation rules, not parsed.
-- Claude probably saw this documentation during training: faithfulness and refusal tests
+- The answering model probably saw this documentation during training: faithfulness and refusal tests
   matter more than accuracy alone.
 - Prompt delimiting reduces injection risk but cannot remove it.
 - The confidence weights are a heuristic, and the abstention threshold must be calibrated.
