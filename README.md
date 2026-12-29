@@ -6,8 +6,8 @@ against their sources, and a structured "I don't know".
 
 ## Results
 
-Not measured yet. The evaluation suite is in place; this section will hold its numbers once
-the question set is complete. No estimate is published here.
+Not measured yet. The evaluation suite is in place; this section will hold its numbers after a
+run on the question set in [`eval/questions.yaml`](eval/questions.yaml).
 
 ## Run it
 

@@ -1,0 +1,477 @@
+- id: simple-01
+  category: simple
+  question: My PUT endpoint should normally answer 200, but 201 when it had to create the item, and I still want `response_model` filtering. How?
+  reference_answer: Declare a parameter of type Response in the path operation function and set its status_code (for example 201) when you create the item, then return your object as usual. The response_model is still used to filter and convert it.
+  relevant:
+    - doc: advanced/response-change-status-code.md
+      section: Use a Response parameter
+
+- id: simple-02
+  category: simple
+  question: I want Swagger and ReDoc switched off on the production server only, without keeping a separate version of the code. What's the way to do that?
+  reference_answer: Make openapi_url a Pydantic setting that defaults to "/openapi.json" and pass it to FastAPI(openapi_url=...). Setting the OPENAPI_URL environment variable to an empty string disables OpenAPI and the docs UIs, which then return 404.
+  relevant:
+    - doc: how-to/conditional-openapi.md
+      section: Conditional OpenAPI from settings and env vars
+
+- id: simple-03
+  category: simple
+  question: Should my requirements.txt lock the Starlette version alongside FastAPI's?
+  reference_answer: No, you shouldn't pin starlette. Each FastAPI version uses a specific Starlette version, so let FastAPI pick the correct one.
+  relevant:
+    - doc: deployment/versions.md
+      section: About Starlette
+
+- id: simple-04
+  category: simple
+  question: I moved my config into a dependency that reads a `.env` file, and now the file seems to be loaded from disk on every single request. How do I avoid that?
+  reference_answer: Decorate the dependency function that returns Settings() with @lru_cache. The Settings object is then created only on the first call and the same object is returned afterwards, and you can still override the dependency in tests.
+  relevant:
+    - doc: advanced/settings.md
+      section: Creating the Settings only once with lru_cache
+
+- id: multi-hop-01
+  category: multi_hop
+  question: I free a loaded model in my shutdown code, but when I stop the Docker container that code never seems to run. How should the cleanup and the container's start command be written?
+  reference_answer: Put the cleanup after yield in a lifespan dependency, so that FastAPI runs it at shutdown. In the Dockerfile, write CMD in exec form, such as CMD ["fastapi", "run", "app/main.py", "--port", "80"], not in shell form, so FastAPI can shut down gracefully.
+  relevant:
+    - doc: deployment/docker.md
+      section: Use CMD - Exec Form
+    - doc: advanced/lifespan.md
+      quote: If the resource needs no cleanup, `return` it. Otherwise, `yield` it and put the cleanup after `yield`. FastAPI runs that cleanup at shutdown.
+
+- id: multi-hop-02
+  category: multi_hop
+  question: My API adds its own `X-` header to responses. It shows up in curl, but the JavaScript of my frontend on another domain can't see it. What do I need in the backend?
+  reference_answer: Custom headers that a browser client should see must be listed in the CORS configuration with expose_headers. Add CORSMiddleware to the app with your allowed origins and put the header name in expose_headers.
+  relevant:
+    - doc: advanced/response-headers.md
+      section: Custom Headers
+    - doc: tutorial/cors.md
+      section: Use CORSMiddleware
+
+- id: multi-hop-03
+  category: multi_hop
+  question: Every endpoint of my app must check an API key header, but my test suite shouldn't need a real key. How do I set up both?
+  reference_answer: Pass the checking function to the application with FastAPI(dependencies=[Depends(...)]) so it applies to all path operations. In tests, set app.dependency_overrides with the original dependency as key and a replacement function as value, then reset it to an empty dict.
+  relevant:
+    - doc: tutorial/dependencies/global-dependencies.md
+      section: Global Dependencies
+    - doc: advanced/testing-dependencies.md
+      section: Use the app.dependency_overrides attribute
+
+- id: unanswerable-01
+  category: unanswerable
+  question: How can I limit each client to 100 requests per minute and reject the extra ones with a 429?
+
+- id: unanswerable-02
+  category: unanswerable
+  question: With `OAuth2PasswordBearer` and JWT, how do I issue a refresh token so users stay signed in once the access token expires?
+
+- id: ambiguous-01
+  category: ambiguous
+  question: How do I serve files?
+  reference_answer: It depends on what is served. A directory of static files can be mounted with StaticFiles, a single file can be returned from a path operation with FileResponse, and a built frontend can be served with app.frontend().
+  relevant:
+    - doc: tutorial/static-files.md
+      section: Use StaticFiles
+    - doc: advanced/custom-response.md
+      section: FileResponse
+    - doc: tutorial/frontend.md
+      quote: You can serve static frontend apps with `app.frontend()`
+
+# --- simple ---
+
+- id: simple-05
+  category: simple
+  question: When a client sends only the field it wants to change, my update resets the other stored fields to their default values. How do I merge just what was sent?
+  reference_answer: Call model_dump(exclude_unset=True) on the incoming model to get only the data set in the request, then apply it to the stored model with model_copy(update=...).
+  relevant:
+    - doc: tutorial/body-updates.md
+      section: Using Pydantic's exclude_unset parameter
+    - doc: tutorial/body-updates.md
+      section: Using Pydantic's update parameter
+
+- id: simple-06
+  category: simple
+  question: Two of my dependencies both rely on a third one that generates a value, and they get the same value within a request. How can I force it to be computed again each time?
+  reference_answer: A dependency declared several times for one path operation is called only once per request and its value is cached. Pass use_cache=False to Depends to have it called again.
+  relevant:
+    - doc: tutorial/dependencies/sub-dependencies.md
+      section: Using the same dependency multiple times
+
+- id: simple-07
+  category: simple
+  question: Since upgrading, requests without credentials to my `HTTPBearer` routes get 401 where they used to get 403, and our clients rely on 403. Can I get the old behaviour back?
+  reference_answer: Yes. Subclass the security class, for example HTTPBearer, and override make_not_authenticated_error so that it returns an HTTPException with status 403, then use your subclass in the dependency.
+  relevant:
+    - doc: how-to/authentication-error-status-code.md
+      section: Use Old 403 Authentication Error Status Codes
+
+- id: simple-08
+  category: simple
+  question: Submitting a long text in one field of my HTML form returns a 400 once it goes over about a megabyte. Which setting raises that ceiling?
+  reference_answer: Set max_part_size in form_limits, the maximum size in bytes of each text field, which defaults to 1 MiB. form_limits can be set on the app, a router, include_router() or a single path operation.
+  relevant:
+    - doc: advanced/request-body-limits.md
+      section: Set limits for form fields and files
+
+- id: simple-09
+  category: simple
+  question: A request fails with a 500 and nothing at all shows in the server logs. My `yield` dependency has an `except` block around the yield. What did I do wrong?
+  reference_answer: The dependency catches the exception without raising it again, so it is swallowed and nothing is logged. Re-raise the original exception with raise, unless you raise an HTTPException or similar instead.
+  relevant:
+    - doc: tutorial/dependencies/dependencies-with-yield.md
+      section: Dependencies with yield and except
+
+- id: simple-10
+  category: simple
+  question: How can a unit test using `TestClient` open a WebSocket connection to my app and check the messages it sends?
+  reference_answer: Use TestClient and call client.websocket_connect("/ws") in a with statement, then read from the connection, for example with websocket.receive_json().
+  relevant:
+    - doc: advanced/testing-websockets.md
+      section: Testing WebSockets
+
+- id: simple-11
+  category: simple
+  question: An old device posts JSON without any Content-Type header and my endpoint no longer parses its body. Is there a switch for that?
+  reference_answer: Yes. Create the app with FastAPI(strict_content_type=False), and bodies of requests without a Content-Type header are parsed as JSON.
+  relevant:
+    - doc: advanced/strict-content-type.md
+      section: Allowing Requests Without Content-Type
+
+- id: simple-12
+  category: simple
+  question: My OpenAPI file now lists `Item-Input` and `Item-Output` instead of a single `Item`, which breaks our existing client code. Can I go back to one schema?
+  reference_answer: Yes. Create the app with FastAPI(separate_input_output_schemas=False) to get a single schema for both input and output.
+  relevant:
+    - doc: how-to/separate-openapi-schemas.md
+      section: Do not Separate Schemas
+
+- id: simple-13
+  category: simple
+  question: The colouring of JSON in the interactive docs makes big responses painfully slow. How do I turn it off?
+  reference_answer: Pass swagger_ui_parameters={"syntaxHighlight":False} when creating the FastAPI app.
+  relevant:
+    - doc: how-to/configure-swagger-ui.md
+      section: Disable Syntax Highlighting
+
+- id: simple-14
+  category: simple
+  question: Some of our clients compress their request payloads with gzip. How can the server unpack them before my endpoint reads the data?
+  reference_answer: Write a Request subclass whose body() method decompresses the data when the Content-Encoding header contains gzip, and an APIRoute subclass whose get_route_handler() wraps the request in it, then set it as the router's route_class.
+  relevant:
+    - doc: how-to/custom-request-and-route.md
+      section: Handling custom request body encodings
+
+- id: simple-15
+  category: simple
+  question: Is it fine to keep the `--reload` flag in the command that starts my production server?
+  reference_answer: No. --reload is useful during development, but it consumes much more resources and is more unstable, so you shouldn't use it in production.
+  relevant:
+    - doc: deployment/manually.md
+      section: Run the Server Program
+
+- id: simple-16
+  category: simple
+  question: My model weighs about 1 GB once loaded and I plan to start with `--workers 4`. How much memory should the machine have?
+  reference_answer: Processes don't share memory, so each worker loads its own copy and the four of them use about 4 GB of RAM for the model. A machine with only 3 GB would have problems.
+  relevant:
+    - doc: deployment/concepts.md
+      section: Server Memory
+
+- id: simple-17
+  category: simple
+  question: I have one public IP address but several domains. How can each of them still have its own HTTPS certificate?
+  reference_answer: With the SNI extension of TLS, a single TLS Termination Proxy listening on port 443 holds all the certificates and picks the one matching the domain the client asks for.
+  relevant:
+    - doc: deployment/https.md
+      section: TLS with SNI Extension
+
+- id: simple-18
+  category: simple
+  question: My app sits behind Nginx, and when it redirects a URL to add the trailing slash, the browser is sent to `http://localhost:8000` instead of my public https domain.
+  reference_answer: The application server doesn't trust the proxy's forwarded headers by default. Use the --forwarded-allow-ips option to tell it which IPs to trust ("*" if it only receives requests from the proxy), so redirects use the public URL.
+  relevant:
+    - doc: deployment/https.md
+      section: Proxy Forwarded Headers
+
+- id: simple-19
+  category: simple
+  question: A client sends the `X-Token` header twice in one request. How do I receive both values?
+  reference_answer: "Declare the header parameter as a list, for example x_token: Annotated[list[str] | None, Header()] = None. All the values are received as a Python list."
+  relevant:
+    - doc: tutorial/header-params.md
+      section: Duplicate headers
+
+- id: simple-20
+  category: simple
+  question: How do I keep one internal endpoint working but make it disappear from the generated API documentation?
+  reference_answer: Set include_in_schema=False on the path operation decorator. It is then excluded from the OpenAPI schema and so from the automatic docs.
+  relevant:
+    - doc: advanced/path-operation-advanced-configuration.md
+      section: Exclude from OpenAPI
+
+- id: simple-21
+  category: simple
+  question: Why would checking a submitted password with a plain `==` be a security problem, and what should I use instead?
+  reference_answer: The comparison stops at the first differing character, so response times reveal how much of a guess is right (a timing attack). Use secrets.compare_digest(), which takes the same time whatever the input.
+  relevant:
+    - doc: advanced/security/http-basic-auth.md
+      section: Timing Attacks
+
+- id: simple-22
+  category: simple
+  question: My stored records have only a few attributes filled in, yet every response is padded with all the default values. How do I return only what was actually stored?
+  reference_answer: Set response_model_exclude_unset=True on the path operation decorator. Default values are then left out of the response and only the values actually set are returned.
+  relevant:
+    - doc: tutorial/response-model.md
+      section: Use the response_model_exclude_unset parameter
+
+- id: simple-23
+  category: simple
+  question: An endpoint may answer with either of two models, one of which extends the common base with extra fields. In which order should I list them in `response_model`?
+  reference_answer: Declare the response as a Union of the two models and put the most specific type first, for example Union[PlaneItem, CarItem].
+  relevant:
+    - doc: tutorial/extra-models.md
+      section: Union or anyOf
+
+- id: simple-24
+  category: simple
+  question: We renamed a query string filter but old clients still use the previous name. How can the docs show that it is obsolete without removing it?
+  reference_answer: Keep the parameter and pass deprecated=True to its Query(), and the docs show it as deprecated.
+  relevant:
+    - doc: tutorial/query-params-str-validations.md
+      section: Deprecating parameters
+
+# --- multi_hop ---
+
+- id: multi-hop-04
+  category: multi_hop
+  question: I want one request to carry several `UploadFile` photos, but the total payload must be capped. How do I declare the endpoint, and does the cap apply per photo or to everything together?
+  reference_answer: "Declare the parameter as a list, such as files: list[UploadFile]. A max_body_size limit applies to the whole request body, so all files, form fields and multipart encoding bytes count toward the one limit."
+  relevant:
+    - doc: tutorial/request-files.md
+      section: Multiple File Uploads
+    - doc: advanced/request-body-limits.md
+      section: What counts toward the limit?
+
+- id: multi-hop-05
+  category: multi_hop
+  question: I'd like my endpoint to reply "202 Accepted" right away and do the slow processing of the data afterwards. How do I put that together?
+  reference_answer: Set status_code=202 on the path operation decorator, declare a parameter of type BackgroundTasks, and register the processing function with background_tasks.add_task(), so it runs after the response is returned.
+  relevant:
+    - doc: tutorial/response-status-code.md
+      quote: you can also declare the HTTP status code used for the response with the parameter `status_code` in any of the *path operations*
+    - doc: tutorial/background-tasks.md
+      section: Add the background task
+
+- id: multi-hop-06
+  category: multi_hop
+  question: My app creates its SQL tables when it starts. In production on Kubernetes with several replicas, how should schema changes be handled instead?
+  reference_answer: Use a migration script, for example with Alembic, that runs before the app starts, and run it once in a single separate container before the replicated ones, typically an Init Container.
+  relevant:
+    - doc: tutorial/sql-databases.md
+      section: Create Database Tables on Startup
+    - doc: deployment/docker.md
+      section: Multiple Containers
+
+- id: multi-hop-07
+  category: multi_hop
+  question: Our generated TypeScript SDK has awkward method names and two variants of each model, for input and for output. How do I fix both on the FastAPI side?
+  reference_answer: Pass a custom generate_unique_id_function to FastAPI, for example building the operation ID from the tag and the function name, and set separate_input_output_schemas=False to get one schema per model.
+  relevant:
+    - doc: advanced/generate-clients.md
+      section: Custom Generate Unique ID Function
+    - doc: how-to/separate-openapi-schemas.md
+      section: Do not Separate Schemas
+
+- id: multi-hop-08
+  category: multi_hop
+  question: I'm moving an old Flask site under a FastAPI app, and the whole thing will sit behind a proxy that strips an `/api/v1` prefix. What do I need for both?
+  reference_answer: Wrap the Flask app with WSGIMiddleware from a2wsgi and mount it under a path with app.mount(). Tell the server about the stripped prefix with fastapi run --root-path /api/v1.
+  relevant:
+    - doc: advanced/wsgi.md
+      section: Using WSGIMiddleware
+    - doc: advanced/behind-a-proxy.md
+      quote: In these cases you can configure the server with `fastapi run --root-path`.
+
+- id: multi-hop-09
+  category: multi_hop
+  question: My login endpoint should set a session cookie for a single-page app hosted on a different domain. What has to be done on the server?
+  reference_answer: Set the cookie with response.set_cookie() on a Response parameter, and add CORSMiddleware with allow_credentials=True and the frontend origin listed explicitly, since origins, methods and headers cannot be "*" with credentials.
+  relevant:
+    - doc: advanced/response-cookies.md
+      section: Use a Response parameter
+    - doc: tutorial/cors.md
+      section: Use CORSMiddleware
+
+- id: multi-hop-10
+  category: multi_hop
+  question: A domain exception raised deep in my code should become a 404 with a small JSON body, and that 404 should also appear in the API docs with its schema. How?
+  reference_answer: Register a handler with @app.exception_handler(YourException) that returns a JSONResponse with status 404, and declare responses={404:{"model":Message}} on the path operation so the model is documented in OpenAPI.
+  relevant:
+    - doc: tutorial/handling-errors.md
+      section: Install custom exception handlers
+    - doc: advanced/additional-responses.md
+      section: Additional Response with model
+
+- id: multi-hop-11
+  category: multi_hop
+  question: My app runs behind a TLS-terminating proxy and I log the caller's address inside the endpoint, but I want the real visitor's IP, not the proxy's. How do I get it?
+  reference_answer: Declare a Request parameter and read request.client.host. So that it reflects the original client, have the server trust the proxy's forwarded headers, including X-Forwarded-For, with --forwarded-allow-ips.
+  relevant:
+    - doc: advanced/using-request-directly.md
+      section: Use the Request object directly
+    - doc: advanced/behind-a-proxy.md
+      section: How Proxy Forwarded Headers Work
+
+- id: multi-hop-12
+  category: multi_hop
+  question: I want to refuse WebSocket clients that don't pass a token in the URL, and cover the socket with an automated test. How do I do both?
+  reference_answer: Use a dependency that reads the token with Query() and raises WebSocketException with code WS_1008_POLICY_VIOLATION when it is missing. In tests, connect with TestClient's websocket_connect() inside a with statement.
+  relevant:
+    - doc: advanced/websockets.md
+      section: Using Depends and others
+    - doc: advanced/testing-websockets.md
+      section: Testing WebSockets
+
+- id: multi-hop-13
+  category: multi_hop
+  question: I'd like to ask for a username and password before anyone can open my `/docs` page. How can I build that?
+  reference_answer: Disable the automatic docs with docs_url=None and write your own /docs path operation that returns get_swagger_ui_html(). Give it a dependency that uses HTTPBasic, checks the credentials with secrets.compare_digest() and raises a 401 with a WWW-Authenticate header otherwise.
+  relevant:
+    - doc: how-to/custom-docs-ui-assets.md
+      section: Include the custom docs
+    - doc: advanced/security/http-basic-auth.md
+      section: Check the username
+
+- id: multi-hop-14
+  category: multi_hop
+  question: Item ids below 1 must be refused, and our API convention is to answer invalid input with 400 rather than the default error. How do I do both?
+  reference_answer: "Declare the path parameter with Path(ge=1), and override the validation error handler with @app.exception_handler(RequestValidationError), returning a response with status code 400."
+  relevant:
+    - doc: tutorial/path-params-numeric-validations.md
+      section: "Number validations: greater than or equal"
+    - doc: tutorial/handling-errors.md
+      section: Override request validation exceptions
+
+# --- unanswerable ---
+
+- id: unanswerable-03
+  category: unanswerable
+  question: How do I schedule a function in my FastAPI app to run every night at 2 a.m.?
+
+- id: unanswerable-04
+  category: unanswerable
+  question: How can I cache an endpoint's response in Redis for five minutes?
+
+- id: unanswerable-05
+  category: unanswerable
+  question: How do I implement "Sign in with Google", including the redirect and callback endpoints?
+
+- id: unanswerable-06
+  category: unanswerable
+  question: How do I send a password reset link by email that expires after an hour?
+
+- id: unanswerable-07
+  category: unanswerable
+  question: How can I return Pydantic validation error messages in French when the client sends `Accept-Language`?
+
+- id: unanswerable-08
+  category: unanswerable
+  question: Is there a setting to abort any request that takes longer than 30 seconds and answer 504?
+
+- id: unanswerable-09
+  category: unanswerable
+  question: What connection pool size should I pass to `create_engine` for a PostgreSQL database under heavy traffic?
+
+- id: unanswerable-10
+  category: unanswerable
+  question: How do I cap the size of a single incoming WebSocket message?
+
+- id: unanswerable-11
+  category: unanswerable
+  question: How can I let the browser upload large files straight to an S3 bucket using a presigned URL generated by my API?
+
+- id: unanswerable-12
+  category: unanswerable
+  question: How do I make Uvicorn write its access logs as structured JSON?
+
+# --- ambiguous ---
+
+- id: ambiguous-02
+  category: ambiguous
+  question: How do I change the status code?
+  reference_answer: To change an endpoint's default code, set status_code on the path operation decorator. To return a different code in particular cases, return a Response such as JSONResponse with that status_code.
+  relevant:
+    - doc: tutorial/response-status-code.md
+      quote: you can also declare the HTTP status code used for the response with the parameter `status_code` in any of the *path operations*
+    - doc: advanced/additional-status-codes.md
+      section: Additional status codes
+
+- id: ambiguous-03
+  category: ambiguous
+  question: How should I write tests?
+  reference_answer: For ordinary synchronous tests, use TestClient with pytest. If the test functions need to be async, for instance to query a database with an async library, use HTTPX's AsyncClient with ASGITransport and mark them with pytest.mark.anyio.
+  relevant:
+    - doc: tutorial/testing.md
+      section: Using TestClient
+    - doc: advanced/async-tests.md
+      section: Example
+
+- id: ambiguous-04
+  category: ambiguous
+  question: How do I add authentication?
+  reference_answer: It depends on the scheme. OpenAPI security schemes include apiKey, HTTP (bearer, basic) and OAuth2. For a username and password sent by your own frontend, the tutorial uses the OAuth2 password flow with a bearer token.
+  relevant:
+    - doc: tutorial/security/index.md
+      section: OpenAPI
+    - doc: tutorial/security/first-steps.md
+      section: The password flow
+
+- id: ambiguous-05
+  category: ambiguous
+  question: How can I run code after the response?
+  reference_answer: Either add a function to BackgroundTasks, to run a task after the response is returned, or put the code after yield in a dependency, typically to clean up resources used for the request.
+  relevant:
+    - doc: tutorial/background-tasks.md
+      section: Add the background task
+    - doc: tutorial/dependencies/dependencies-with-yield.md
+      quote: "The code following the `yield` statement is executed after the response:"
+
+- id: ambiguous-06
+  category: ambiguous
+  question: How do I stream a response?
+  reference_answer: It depends on the data. Use yield to send JSON Lines for a sequence of JSON items, set response_class=EventSourceResponse for Server-Sent Events, or response_class=StreamingResponse for raw binary data or strings.
+  relevant:
+    - doc: tutorial/stream-json-lines.md
+      section: Stream JSON Lines with FastAPI
+    - doc: tutorial/server-sent-events.md
+      section: Stream SSE with FastAPI
+    - doc: advanced/stream-data.md
+      section: A StreamingResponse with yield
+
+- id: ambiguous-07
+  category: ambiguous
+  question: How do I customise the docs?
+  reference_answer: You can set the API's metadata such as title and description, change or disable the docs URLs with docs_url and redoc_url, or configure Swagger UI itself with swagger_ui_parameters.
+  relevant:
+    - doc: tutorial/metadata.md
+      section: Metadata for API
+    - doc: tutorial/metadata.md
+      section: Docs URLs
+    - doc: how-to/configure-swagger-ui.md
+      section: Change Default Swagger UI Parameters
+
+- id: ambiguous-08
+  category: ambiguous
+  question: How do I validate input?
+  reference_answer: "It depends on where the input comes from: add constraints with Query() for query parameters, with Path() for path parameters (for example ge=1), and with Pydantic's Field() for attributes of a request body model."
+  relevant:
+    - doc: tutorial/query-params-str-validations.md
+      section: Add Query to Annotated in the q parameter
+    - doc: tutorial/path-params-numeric-validations.md
+      section: "Number validations: greater than or equal"
+    - doc: tutorial/body-fields.md
+      section: Declare model attributes

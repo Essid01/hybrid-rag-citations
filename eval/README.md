@@ -1,9 +1,9 @@
 # Evaluation set
 
-Write the questions in `eval/questions.yaml`, using the format of
+The evaluation set is [`questions.yaml`](questions.yaml); the format is illustrated by
 [`questions.example.yaml`](questions.example.yaml).
 
-| Category | Target | What it tests |
+| Category | Questions | What it tests |
 |---|---|---|
 | `simple` | 24 | One passage answers the question. |
 | `multi_hop` | 14 | The answer needs passages from two documents. |
