@@ -139,8 +139,12 @@ def _label(match: re.Match[str]) -> str:
     return f"{kind}: {match['label']}" if match["label"] else f"{kind}:"
 
 
-def normalise(markdown: str, docs_dir: Path) -> str:
-    """Turn MkDocs markdown into clean text."""
+def normalise(markdown: str, docs_dir: Path | None) -> str:
+    """Turn MkDocs markdown into clean text.
+
+    Without `docs_dir` (untrusted uploads), include directives are dropped: they would
+    otherwise let a document read files from the server.
+    """
     output: list[str] = []
     prose: list[str] = []
     marker: str | None = None
@@ -153,6 +157,8 @@ def normalise(markdown: str, docs_dir: Path) -> str:
 
     for line in FRONT_MATTER.sub("", markdown).split("\n"):
         include = INCLUDE.match(line)
+        if include and docs_dir is None:
+            continue
         if marker is not None:
             if include:
                 output.append(_read_include(include, docs_dir)[0])
