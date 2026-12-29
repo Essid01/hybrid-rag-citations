@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     # "cross-encoder" (local) or "llm" (the judge model scores passages).
     reranker_type: Literal["cross-encoder", "llm"] = "cross-encoder"
 
+    # Host names the API answers to, comma-separated. "api" is its name inside docker compose.
+    allowed_hosts: str = "localhost,127.0.0.1,api"
+
     data_dir: Path = Path("data")
     cache_dir: Path = Path(".cache")
     # Empty: embedded Qdrant under `data_dir`. Otherwise a server URL.

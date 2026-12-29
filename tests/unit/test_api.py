@@ -20,7 +20,7 @@ def make_client(tmp_path: Path, **settings: object) -> TestClient:
         reranker=OverlapReranker(),
         llm=FakeLLM(script("Background tasks run after the response [1].")),
     )
-    return TestClient(create_app(service))
+    return TestClient(create_app(service), base_url="http://localhost:8000")
 
 
 @pytest.fixture
@@ -95,3 +95,32 @@ def test_openapi_lists_the_endpoints(client: TestClient) -> None:
 @pytest.mark.parametrize("name", ["..", "folder/.."])
 def test_an_upload_name_that_is_not_a_file_is_rejected(client: TestClient, name: str) -> None:
     assert upload(client, name).status_code == 422
+
+
+@pytest.mark.parametrize("origin", ["http://evil.example", "null", "http://localhost:3000"])
+def test_another_site_cannot_add_documents(client: TestClient, tmp_path: Path, origin: str) -> None:
+    response = client.post(
+        "/v1/ingest", files=[("files", ("tasks.md", DOC))], headers={"Origin": origin}
+    )
+
+    assert response.status_code == 403
+    assert not (tmp_path / "data" / "uploads" / "tasks.md").exists()
+
+
+def test_the_api_documentation_page_can_still_post(client: TestClient) -> None:
+    response = client.post(
+        "/v1/ingest",
+        files=[("files", ("tasks.md", DOC))],
+        headers={"Origin": "http://localhost:8000"},
+    )
+
+    assert response.status_code == 200
+
+
+def test_an_unknown_host_name_is_rejected(client: TestClient) -> None:
+    # A site that points its own domain name at 127.0.0.1 sends that name as the host.
+    assert client.get("/health", headers={"Host": "evil.example:8000"}).status_code == 400
+
+
+def test_the_name_used_between_containers_is_accepted(client: TestClient) -> None:
+    assert client.get("/health", headers={"Host": "api:8000"}).status_code == 200

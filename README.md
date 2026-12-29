@@ -119,7 +119,9 @@ or set `QDRANT_URL` to a server.
 
 ## Known limitations and next steps
 
-- No authentication or rate limiting; the services listen on localhost only.
+- No authentication or rate limiting; the services listen on localhost only. The API refuses
+  writes sent by other web sites and host names outside `ALLOWED_HOSTS`, which does not make it
+  safe to expose.
 - Citation checks judge each claim against one source, so a claim that needs two sources
   together can be flagged although it is correct.
 - Claims are split by punctuation rules, not parsed.

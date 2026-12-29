@@ -1,14 +1,17 @@
 """HTTP API. Run with `uvicorn hybrid_rag.api.app:create_app --factory`.
 
-There is no authentication: expose it on a trusted network only.
+There is no authentication: expose it on a trusted network only. Requests sent by other web
+sites and unknown host names are refused, since a browser can reach a server on localhost.
 """
 
 import logging
 import shutil
 import tempfile
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request, UploadFile
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
@@ -73,6 +76,21 @@ def create_app(service: RagService | None = None) -> FastAPI:
         version="0.1.0",
         description="Dense + BM25 retrieval, reranking, grounded answers, checked citations.",
     )
+
+    @app.middleware("http")
+    async def refuse_other_sites(request: Request, call_next):
+        # Browsers name the page that sends a write; scripts and the interface send no Origin.
+        origin = request.headers.get("origin")
+        if (
+            request.method not in ("GET", "HEAD", "OPTIONS")
+            and origin is not None
+            and urlsplit(origin).netloc != request.headers.get("host")
+        ):
+            return JSONResponse({"detail": "Cross-site request refused."}, status_code=403)
+        return await call_next(request)
+
+    hosts = [h.strip() for h in service.settings.allowed_hosts.split(",") if h.strip()]
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
 
     def handler(status: int):
         def respond(_: Request, error: Exception) -> JSONResponse:
